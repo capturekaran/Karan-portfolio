@@ -3,61 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Karan · Video Editor &amp; Motion Designer</title>
-  <meta name="description" content="Karan is a video editor and motion designer: launch films, product animation, explainers and Reels for fintech, health, edtech and consumer brands.">
-  <meta property="og:title" content="Karan · Video Editor & Motion Designer">
+  <title>Karan Kumar · Video Editor &amp; Motion Designer</title>
+  <meta name="description" content="Karan Kumar is a video editor and motion designer: launch films, product and Rive animation, explainers and Reels for brands like SaveSage, Amazon, Ather and Unacademy.">
+  <meta property="og:title" content="Karan Kumar · Video Editor & Motion Designer">
   <meta property="og:description" content="Launch films, product animation, explainers and Reels.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0D0D0F">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FF5A36'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FF6A45'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
 
-  <header class="nav wrap">
-    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>KARAN</a>
-    <nav class="links" aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#reels">Reels</a>
-      <a href="#about">About</a>
-    </nav>
-    <a class="btn-outline" href="#contact">Let's talk</a>
+  <header class="nav">
+    <a href="#top" class="nav-l">karan</a>
+    <a href="#work" class="nav-c">work</a>
+    <a href="#about" class="nav-r">about me</a>
   </header>
 
   <main id="top">
+    <!-- hero -->
     <section class="hero wrap">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>REC · SHOWREEL 2026</p>
-      <h1>I cut the story.<br>Then I make it move.</h1>
-      <p class="lede">Video editor and motion designer. Launch films, product animation, explainers and Reels for fintech, health, edtech and consumer brands.</p>
+      <h1 class="name reveal">karan <span>kumar</span></h1>
+      <p class="intro reveal">From <b>launch films</b> and <b>motion graphics</b> to Reels and explainers, I make video that <em>grabs attention</em>, explains the product, and helps <em>brands grow</em>.</p>
+    </section>
 
+    <section class="wrap reveal">
       <div class="reel">
         <video id="reel" src="media/reel.mp4" autoplay muted loop playsinline preload="auto" aria-label="Karan's 2026 showreel, 39 seconds"></video>
-        <button id="sound" class="btn-accent reel-btn" type="button" aria-pressed="false">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-          <span>Watch with sound</span>
+        <button id="sound" class="btn-light reel-btn" type="button" aria-pressed="false">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <span>watch with sound</span>
         </button>
-        <span class="reel-tag">SHOWREEL 2026 · 0:39</span>
+        <span class="reel-tag">showreel 2026 · 0:39</span>
       </div>
     </section>
 
-    <section class="clients wrap" aria-label="Brands">
-      <span class="label">CONTENT FOR</span>
-      <span>SaveSage</span><span>IndiGo BluChip collab</span><span>Unikon.ai</span><span>Coding Ninjas</span><span>Cars24</span><span>Kurves</span>
+    <!-- stats -->
+    <section class="wrap stats-wrap">
+      <p class="kicker reveal">so far…</p>
+      <ul class="stats">
+        <li class="reveal"><span class="s-top">editing for</span><span class="s-num">3+</span><span class="s-bot">years</span></li>
+        <li class="reveal"><span class="s-top">worked with</span><span class="s-num">13</span><span class="s-bot">brands</span></li>
+        <li class="reveal"><span class="s-top">featured here</span><span class="s-num">24</span><span class="s-bot">projects</span></li>
+        <li class="reveal"><span class="s-top">MAAC, Delhi</span><span class="s-num">best</span><span class="s-bot">video editor award</span></li>
+      </ul>
+      <p class="brands reveal">SaveSage · Amazon · Ather · Unacademy · Doordarshan · Unikon.ai · Coding Ninjas · Cars24 · IndiGo BluChip collab · Kurves</p>
     </section>
 
+    <!-- work -->
     <section id="work" class="wrap section">
       <div class="section-head">
-        <h2>Selected work</h2>
+        <h2 class="reveal">recent work</h2>
         <div class="chips" role="group" aria-label="Filter work">
-          <button class="chip is-on" data-filter="all" aria-pressed="true">All</button>
-          <button class="chip" data-filter="motion" aria-pressed="false">Motion design</button>
-          <button class="chip" data-filter="product" aria-pressed="false">Product &amp; launch</button>
-          <button class="chip" data-filter="story" aria-pressed="false">Storytelling</button>
-          <button class="chip" data-filter="explainer" aria-pressed="false">Explainers</button>
+          <button class="chip is-on" data-filter="all" aria-pressed="true">all</button>
+          <button class="chip" data-filter="motion" aria-pressed="false">motion design</button>
+          <button class="chip" data-filter="product" aria-pressed="false">product &amp; launch</button>
+          <button class="chip" data-filter="story" aria-pressed="false">storytelling</button>
+          <button class="chip" data-filter="explainer" aria-pressed="false">explainers</button>
         </div>
       </div>
       <div id="bento" class="bento"></div>
@@ -65,29 +71,79 @@
 
     <section id="reels" class="wrap section">
       <div class="section-head">
-        <h2>Reels &amp; shorts</h2>
-        <p class="muted">Talking heads, skits, ads and docu-style. Scroll →</p>
+        <h2 class="reveal">reels <span class="dim">&amp; shorts</span></h2>
       </div>
-      <div id="strip" class="strip"></div>
+      <div id="strip" class="reels-grid"></div>
     </section>
 
+    <!-- toolkit -->
+    <section class="wrap section toolkit">
+      <p class="kicker center reveal">editing <b>toolkit</b></p>
+      <ul class="tools reveal" aria-label="Software">
+        <li><span class="ic pr">Pr</span><span class="tn">Premiere Pro</span></li>
+        <li><span class="ic ae">Ae</span><span class="tn">After Effects</span></li>
+        <li><span class="ic rv">Rv</span><span class="tn">Rive</span></li>
+        <li><span class="ic dv">Dv</span><span class="tn">DaVinci Resolve</span></li>
+        <li><span class="ic ps">Ps</span><span class="tn">Photoshop</span></li>
+        <li><span class="ic ai">Ai</span><span class="tn">Illustrator</span></li>
+        <li><span class="ic au">Au</span><span class="tn">Audition</span></li>
+      </ul>
+    </section>
+
+    <!-- about -->
     <section id="about" class="wrap section about">
-      <h2>About</h2>
-      <div class="about-grid">
-        <p class="about-lead">I'm Karan, a video editor and motion designer. I take a project from raw footage to the final export: the cut, the motion graphics, the captions and the sound design.</p>
-        <ul class="facts">
-          <li><span class="big">Edit · Motion · Sound</span><span class="muted">end to end, in one pair of hands</span></li>
-          <li><span class="big">16:9 · 9:16 · 4K</span><span class="muted">launch films to Reels</span></li>
-          <li><span class="big">6 brands</span><span class="muted">fintech, travel, health, edtech, auto, fashion</span></li>
-        </ul>
+      <p class="statement reveal">I'm a video editor and <span class="dim">motion designer who owns a project end to end: concept, script, shoot, edit, motion, color and sound, then the final export.</span></p>
+      <div class="about-cols">
+        <div class="reveal">
+          <p class="col-h">why work with me</p>
+          <p>Three years of making <b>SaaS product animations</b>, interactive <b>Rive</b> motion that ships inside the app, and short-form video for brands like <em>Amazon</em>, <em>Ather</em> and <em>Unacademy</em>. I keep your brand identity intact and the content clear and engaging.</p>
+        </div>
+        <figure class="photo reveal" id="photo">
+          <img src="media/img/karan.jpg" alt="Karan Kumar" loading="lazy" onerror="this.closest('figure').classList.add('is-empty')">
+        </figure>
+        <div class="reveal right">
+          <p class="col-h">how I work</p>
+          <p>I use <b>AI-assisted workflows</b> (Claude, Palmier Pro, generative tools) for scripts, captions, audio cleanup and rough cuts, so more of the time goes into <em>craft</em>: timing, easing, typography and sound.</p>
+        </div>
       </div>
+    </section>
+
+    <!-- experience -->
+    <section class="wrap section">
+      <h2 class="reveal">experience</h2>
+      <ul class="xp">
+        <li class="reveal">
+          <span class="mono-badge">SS</span>
+          <span class="xp-who"><b>SaveSage Solutions</b><em>Video Editor &amp; Cinematographer</em></span>
+          <span class="xp-what">Product animations and UI motion for feature launches, interactive Rive animations in the live app, and the full campaign pipeline from script to final delivery.</span>
+          <span class="xp-when">Apr '25 – Present</span>
+        </li>
+        <li class="reveal">
+          <span class="mono-badge">U</span>
+          <span class="xp-who"><b>Unikon.ai</b><em>Video Editor</em></span>
+          <span class="xp-what">Short-form and promotional video for a fast-moving startup: full edits with motion graphics, color correction and audio cleanup.</span>
+          <span class="xp-when">Jul '24 – Mar '25</span>
+        </li>
+        <li class="reveal">
+          <span class="mono-badge">B</span>
+          <span class="xp-who"><b>BSN Audio &amp; Video</b><em>Video Editor &amp; Cinematographer</em></span>
+          <span class="xp-what">Editing and post-production across client projects, plus concepts in pre-production.</span>
+          <span class="xp-when">Dec '23 – Jul '24</span>
+        </li>
+        <li class="reveal">
+          <span class="mono-badge">M</span>
+          <span class="xp-who"><b>MAAC, Delhi</b><em>Advanced Program in VFX</em></span>
+          <span class="xp-what">Won the Best Video Editor Award and Student of the Quarter. Also trained through the Aevy TV Motion Design Cohort.</span>
+          <span class="xp-when">2023 – 2024</span>
+        </li>
+      </ul>
     </section>
   </main>
 
   <footer id="contact" class="wrap contact">
-    <h2>Got footage? Let's make it worth watching.</h2>
-    <a id="mail" class="btn-accent big-btn" href="mailto:capture.karan@gmail.com">capture.karan@gmail.com</a>
-    <p class="fine">© 2026 Karan</p>
+    <h2 class="reveal">got footage? <span class="dim">let's make it worth watching.</span></h2>
+    <a id="mail" class="btn-light big-btn reveal" href="mailto:capture.karan@gmail.com">capture.karan@gmail.com</a>
+    <p class="fine">© 2026 Karan Kumar · Faridabad, India</p>
   </footer>
 
   <dialog id="lightbox" aria-label="Project">
@@ -100,7 +156,7 @@
         <p class="lb-tag"></p>
         <h3 class="lb-title"></h3>
         <p class="lb-meta"></p>
-        <dl class="lb-dl"><dt>Role</dt><dd class="lb-role"></dd><dt>Format</dt><dd class="lb-format"></dd></dl>
+        <dl class="lb-dl"><dt>role</dt><dd class="lb-role"></dd><dt>format</dt><dd class="lb-format"></dd></dl>
       </div>
     </div>
   </dialog>

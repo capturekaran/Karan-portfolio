@@ -27,7 +27,7 @@
 
   var playIcon = function () {
     var s = el("span", { class: "play", "aria-hidden": "true" });
-    s.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
+    s.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
     return s;
   };
 
@@ -113,8 +113,21 @@
     if (on) reel.currentTime = 0;
     var pr = reel.play(); if (pr && pr.catch) pr.catch(function () {});
     soundBtn.setAttribute("aria-pressed", on);
-    soundBtn.querySelector("span").textContent = on ? "Mute" : "Watch with sound";
+    soundBtn.querySelector("span").textContent = on ? "mute" : "watch with sound";
   });
+
+  // ---------- scroll reveal ----------
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (r) { r.classList.add("is-in"); });
+  } else {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); rio.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach(function (r) { rio.observe(r); });
+  }
 
   // ---------- lightbox ----------
   var dlg = document.getElementById("lightbox");
