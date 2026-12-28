@@ -31,11 +31,10 @@
     return s;
   };
 
-  // ---------- bento ----------
-  var bento = document.getElementById("bento");
-  data.work.forEach(function (p) {
+  // ---------- work sections ----------
+  function makeTile(p, vertical) {
     var opens = p.kind !== "rive";
-    var tile = el(opens ? "button" : "div", { class: "tile " + p.span, "data-cat": p.cat });
+    var tile = el(opens ? "button" : "div", { class: "tile is-" + p.kind });
     if (opens) { tile.type = "button"; tile.setAttribute("aria-label", "Open " + p.title); }
     if (p.bg) tile.style.background = p.bg;
 
@@ -51,25 +50,27 @@
       tile.appendChild(c);
     }
     tile.appendChild(el("span", { class: "scrim" }));
-    tile.appendChild(el("span", { class: "tag" + (p.kind === "rive" ? " live" : ""), text: p.tag }));
+    if (p.tag) tile.appendChild(el("span", { class: "tag" + (p.kind === "rive" ? " live" : ""), text: p.tag }));
     tile.appendChild(caption(p.title, p.meta));
     if (opens) {
       tile.appendChild(playIcon());
-      tile.addEventListener("click", function () { openLightbox(p, false); });
+      tile.addEventListener("click", function () { openLightbox(p, vertical); });
     }
-    bento.appendChild(tile);
-  });
+    return tile;
+  }
 
-  // ---------- reels strip ----------
-  var strip = document.getElementById("strip");
-  data.reels.forEach(function (r) {
-    var t = el("button", { class: "tile", type: "button", "aria-label": "Open " + r.title });
-    t.appendChild(loopVideo(r.loop, r.title));
-    t.appendChild(el("span", { class: "scrim" }));
-    t.appendChild(caption(r.title, r.meta));
-    t.appendChild(playIcon());
-    t.addEventListener("click", function () { openLightbox(r, true); });
-    strip.appendChild(t);
+  var work = document.getElementById("work");
+  data.sections.forEach(function (s) {
+    var vertical = s.layout !== "wide";
+    var grid = el("div", { class: "grid grid-" + s.layout });
+    s.items.forEach(function (p) { if (!p.hidden) grid.appendChild(makeTile(p, vertical)); });
+    work.appendChild(el("section", { id: s.id, class: "wrap section work-section", "aria-labelledby": s.id + "-title" }, [
+      el("div", { class: "section-head reveal" }, [
+        el("h2", { id: s.id + "-title" }, [document.createTextNode(s.title + " "), el("span", { class: "dim", text: s.dim })]),
+        el("p", { class: "section-note", text: s.note })
+      ]),
+      grid
+    ]));
   });
 
   // ---------- play loops only while visible ----------
@@ -90,18 +91,6 @@
   } else {
     videos.forEach(start);
   }
-
-  // ---------- filter chips ----------
-  var chips = document.querySelectorAll(".chip");
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      var f = chip.dataset.filter;
-      chips.forEach(function (c) { var on = c === chip; c.classList.toggle("is-on", on); c.setAttribute("aria-pressed", on); });
-      bento.querySelectorAll(".tile").forEach(function (t) {
-        t.classList.toggle("is-hidden", f !== "all" && t.dataset.cat !== f);
-      });
-    });
-  });
 
   // ---------- hero reel sound ----------
   var reel = document.getElementById("reel");
@@ -135,7 +124,7 @@
   var mediaBox = dlg.querySelector(".lb-media");
   function openLightbox(p, vertical) {
     mediaBox.innerHTML = "";
-    var wide = !vertical && p.span !== "s12";
+    var wide = !vertical;
     inner.classList.toggle("is-wide", wide);
     if (p.full) {
       var v = el("video", { src: p.full, controls: "", autoplay: "", playsinline: "", preload: "auto" });

@@ -8,7 +8,7 @@ A static site: plain HTML, CSS and JavaScript. It needs no build step.
 index.html          the page
 css/style.css       all styling (colours and fonts at the top, in :root)
 js/projects.js      ALL content: titles, order, tiles, reels, email
-js/main.js          behaviour: grid, filters, lightbox, live Rive, reel sound
+js/main.js          behaviour: sections, lightbox, live Rive, reel sound
 vendor/rive.js      Rive web runtime 2.50.0 (runs the live .riv tiles)
 media/reel.mp4      hero showreel (720p, with sound)
 media/loops/        5–6 s muted preview loops shown in the tiles
@@ -29,13 +29,14 @@ Then open http://localhost:8123
 
 Edit `js/projects.js` and refresh the page.
 
-- **Reorder tiles:** move entries up or down.
-- **Change tile size:** set `span` to `s22` (big), `s21` (wide), `s12` (tall) or `s11` (small).
-- **Change which filter shows a tile:** set `cat` to `motion`, `product`, `story` or `explainer`.
+- **Reorder videos or sections:** move entries up or down.
+- **Move a video to another section:** cut its entry and paste it into that section's `items`.
+- **Hide a video:** add `hidden: true` to its entry.
+- **Change a section's shape:** set `layout` to `wide` (16:9), `trio` or `tall` (9:16).
 
 ## Host it for free
 
-The site is about 200 MB, almost all of it the full-length videos.
+The site is about 235 MB, almost all of it the full-length videos.
 
 - **Netlify:** go to app.netlify.com/drop and drag the `portfolio-site` folder onto the page. You get a URL in under a minute.
 - **Vercel or Cloudflare Pages:** connect a Git repository or upload the folder.
